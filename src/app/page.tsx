@@ -1,5 +1,7 @@
 import Image from "next/image";
-import { clips, heroCards, marquee, openingFilm, shows, site, studioFilm, unrolledFilm, works } from "@/content/site";
+import { clips, heroCards, openingFilm, shows, site, studioFilm, unrolledFilm, works } from "@/content/site";
+import { Footer } from "@/components/Footer";
+import { HeroRing } from "@/components/HeroRing";
 import { AutoVideo } from "@/components/AutoVideo";
 import { Enquiry } from "@/components/Enquiry";
 import { Faq } from "@/components/Faq";
@@ -16,17 +18,6 @@ export default function Home() {
       <main id="top">
         {/* ——— Hero ——— */}
         <section className="hero">
-          <div className="hero__meta wrap">
-            <p>
-              <em>N° 01–05</em>
-              <span>Selected paintings</span>
-            </p>
-            <Eyebrow>Painter · Ibadan, Nigeria</Eyebrow>
-            <p className="hero__meta-r">
-              <em>Interiors · Portraits</em>
-              <span>Painted by hand</span>
-            </p>
-          </div>
           <h1 className="hero__title">
             <span className="line">Every room</span>
             <span className="line">
@@ -44,25 +35,8 @@ export default function Home() {
               Enquire about a painting
             </a>
           </div>
-          <div className="fan" aria-hidden="true">
-            {heroCards.map((c, i) => (
-              <div key={c.src} className="fan__card" style={{ "--i": i - 2 } as React.CSSProperties}>
-                <Image src={c.src} alt="" fill sizes="(max-width: 700px) 40vw, 22vw" fetchPriority={i === 2 ? "high" : undefined} loading={i === 2 ? "eager" : "lazy"} />
-              </div>
-            ))}
-          </div>
+          <HeroRing cards={heroCards} />
         </section>
-
-        {/* ——— Marquee ——— */}
-        <div className="marquee" aria-label={marquee.join(", ")}>
-          <div className="marquee__track" aria-hidden="true">
-            {[...marquee, ...marquee].map((w, i) => (
-              <span key={i} className={i % 2 ? "" : "it"}>
-                {w} <i className="marquee__star">✦</i>
-              </span>
-            ))}
-          </div>
-        </div>
 
         {/* ——— Works ——— */}
         <section id="works" className="section wrap">
@@ -267,15 +241,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ——— Band ——— */}
-        <div className="band" aria-hidden="true">
-          <div className="band__track">
-            {Array.from({ length: 2 }).map((_, k) => (
-              <span key={k}>Collectors welcome · Ships worldwide · Painted by hand in Ibadan · Within-price sales on Instagram · </span>
-            ))}
-          </div>
-        </div>
-
         {/* ——— Enquire ——— */}
         <section id="enquire" className="enquire">
           <div className="wrap enquire__grid">
@@ -307,57 +272,7 @@ export default function Home() {
         </section>
       </main>
 
-      {/* ——— Footer ——— */}
-      <footer className="footer">
-        <div className="wrap footer__grid">
-          <div>
-            <a href="#top" className="brand">
-              <Mark />
-              <span>{site.name}</span>
-            </a>
-            <p>Paintings of rooms, memory and the people we love. Made in Ibadan, Nigeria. From Ibadan to the world.</p>
-          </div>
-          <div>
-            <h4>Explore</h4>
-            <a href="#works">Works</a>
-            <a href="#artist">The Artist</a>
-            <a href="#exhibitions">Exhibitions</a>
-            <a href="#studio">Studio</a>
-            <a href="#faq">FAQ</a>
-          </div>
-          <div>
-            <h4>Works</h4>
-            {works.map((w) => (
-              <a key={w.slug} href="#works">
-                {w.title}
-              </a>
-            ))}
-          </div>
-          <div>
-            <h4>Studio</h4>
-            <a href={site.instagram.href} target="_blank" rel="noreferrer">
-              Instagram {site.instagram.handle}
-            </a>
-            <a href={site.instagramAlt.href} target="_blank" rel="noreferrer">
-              {site.instagramAlt.handle}
-            </a>
-            <span>{site.city}</span>
-            <a href="#enquire" className="link">
-              Start an enquiry
-            </a>
-          </div>
-        </div>
-        <p className="footer__big" aria-hidden="true">
-          Olatoye
-        </p>
-        <div className="wrap footer__base">
-          <span>© {2026} David Olatoye. All works and images © the artist.</span>
-          <a href="#top">Back to top ↑</a>
-          <a href={site.builtBy} target="_blank" rel="noreferrer">
-            Built by oj.dzn
-          </a>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }

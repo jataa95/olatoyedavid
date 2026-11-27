@@ -27,7 +27,7 @@ export function Nav() {
       <header className={`nav ${scrolled ? "is-scrolled" : ""} ${open ? "is-open" : ""}`}>
         <a href="#top" className="brand" aria-label={`${site.name}, back to top`} onClick={() => setOpen(false)}>
           <Mark />
-          <span>{site.name}</span>
+          <span>{site.brand}</span>
         </a>
         <button className="menu-btn" aria-expanded={open} aria-controls="menu" onClick={() => setOpen((o) => !o)}>
           <span className="menu-btn__label">{open ? "Close" : "Menu"}</span>

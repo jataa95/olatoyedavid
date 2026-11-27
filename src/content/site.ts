@@ -14,7 +14,8 @@
 
 export const site = {
   name: "David Olatoye",
-  short: "Olatoye",
+  /** Wordmark used in the nav, footer and metadata. */
+  brand: "davidolatoye",
   url: "https://olatoyedavid.vercel.app",
   role: "Painter",
   city: "Ibadan, Oyo State, Nigeria",
@@ -25,7 +26,7 @@ export const site = {
   builtBy: "https://ojdzn.vercel.app/?ref=olatoyedavid",
 };
 
-export type Img = { src: string; alt: string; ratio: number; caption?: string };
+export type Img = { src: string; alt: string; ratio: number; caption?: string; /** CSS object-position when cropped */ pos?: string };
 
 const img = (name: string, ratio: number, alt: string, caption?: string): Img => ({ src: `/works/${name}.jpg`, alt, ratio, caption });
 
@@ -134,14 +135,15 @@ export const works: Work[] = [
 ];
 
 export const heroCards: Img[] = [
-  img("kiss-room", 0.875, "A Room for The Kiss"),
-  img("reading-room", 0.8, "I Am Because We Are"),
-  img("pink-room-diptych", 1.49, "The Creation, at Home"),
-  img("maroon-triptych", 1.77, "The Dreamer"),
-  img("library-room", 1.86, "Afternoon in the Library"),
+  { ...img("kiss-room", 0.875, "A Room for The Kiss"), pos: "50% 40%" },
+  { ...img("reading-room-closeup", 0.8, "I Am Because We Are, detail") },
+  { ...img("pink-room-diptych", 1.49, "The Creation, at Home"), pos: "28% 50%" },
+  { ...img("the-kiss", 0.875, "The Kiss") },
+  { ...img("library-room-detail", 1.86, "Afternoon in the Library, detail"), pos: "62% 50%" },
+  { ...img("reading-room", 0.8, "I Am Because We Are") },
+  { ...img("maroon-triptych-detail", 1.76, "The Dreamer, detail"), pos: "30% 50%" },
+  { ...img("pink-room-balcony-detail", 1.49, "The Creation, at Home, detail"), pos: "50% 50%" },
 ];
-
-export const marquee = ["Interiors", "Memory", "Love", "Colour", "Pattern", "Belief", "Ibadan", "Light"];
 
 export const stages = [
   {

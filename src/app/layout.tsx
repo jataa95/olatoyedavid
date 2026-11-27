@@ -14,11 +14,11 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: title, template: "%s | David Olatoye" },
+  title: { default: title, template: "%s | davidolatoye" },
   description,
-  keywords: ["David Olatoye", "olatoyedavid", "Nigerian painter", "Ibadan artist", "interior paintings", "contemporary African art", "Tête-à-Tête Pi Artworks"],
+  keywords: ["David Olatoye", "davidolatoye", "olatoyedavid", "Nigerian painter", "Ibadan artist", "interior paintings", "contemporary African art", "Tête-à-Tête Pi Artworks"],
   authors: [{ name: site.name }],
-  openGraph: { title, description, url: site.url, siteName: site.name, type: "website", locale: "en_NG" },
+  openGraph: { title, description, url: site.url, siteName: site.brand, type: "website", locale: "en_NG" },
   twitter: { card: "summary_large_image", title, description },
   alternates: { canonical: "/" },
 };
