@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import type { Img } from "@/content/site";
 
-const SPEED = 35; // px per second
+const SPEED = 80; // px per second
 const MAX_U = 1.7;
 
 /**
